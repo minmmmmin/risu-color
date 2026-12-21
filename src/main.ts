@@ -177,6 +177,18 @@ chromaInput.addEventListener("input", () => {
 
 const rgbDarkened = () => darkenRgbTo(hexToRgb(BODY), state.lch[0]);
 
+/* ---------- 色見本を押したとき ---------- */
+
+$("body-swatch").addEventListener("click", () => {
+  setFromRgb(hexToRgb(BODY));
+  render();
+});
+
+$<HTMLInputElement>("stripe-picker").addEventListener("input", (e) => {
+  setFromRgb(hexToRgb((e.target as HTMLInputElement).value));
+  render();
+});
+
 $("rgb-apply").addEventListener("click", () => {
   setFromRgb(rgbDarkened());
   render();
@@ -272,6 +284,7 @@ const render = () => {
 
   // 色見本と差
   $("stripe-chip").style.background = hex;
+  $<HTMLInputElement>("stripe-picker").value = hex;
   $("stripe-hex").textContent = hex;
 
   const body = hexToRgb(BODY);

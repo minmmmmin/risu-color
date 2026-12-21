@@ -32,14 +32,15 @@
         <section class="stage">
           <canvas id="risu" width="601" height="601" aria-label="もぐもぐりすの絵"></canvas>
           <div class="swatches">
-            <div class="swatch">
+            <button type="button" class="swatch" id="body-swatch" title="縞を体の色にする">
               <span class="chip" style="background: #eed79d"></span>
               <span>体 <code>#eed79d</code></span>
-            </div>
-            <div class="swatch">
+            </button>
+            <label class="swatch" title="縞の色を好きな色にする">
+              <input type="color" id="stripe-picker" class="picker" />
               <span class="chip" id="stripe-chip"></span>
               <span>縞 <code id="stripe-hex"></code></span>
-            </div>
+            </label>
           </div>
         </section>
 

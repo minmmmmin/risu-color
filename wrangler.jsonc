@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "risu-color",
+  // 個人アカウント（複数アカウントがあるので固定する）
+  "account_id": "af123e464ef4221229dc82083fd21820",
+  "compatibility_date": "2026-12-01",
+  // Worker のコードはなく、vite build の出力をそのまま配信する
+  "assets": {
+    "directory": "./dist"
+  }
+  // 独自ドメインが決まったらコメントを外して書き換える
+  // "routes": [{ "pattern": "risu.example.com", "custom_domain": true }]
+}

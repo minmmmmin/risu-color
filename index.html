@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>もぐもぐりすの色を選ぶ</title>
+    <meta name="description" content="体の色からの明るさと色相のずれで、りすの縞の色を選び直してみるページ" />
+    <link rel="icon" href="/risu.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://risu-color.min-portfolio.workers.dev/" />
+    <meta property="og:title" content="もぐもぐりすの色を選ぶ" />
+    <meta property="og:description" content="体の色からの明るさと色相のずれで、りすの縞の色を選び直してみるページ" />
+    <meta property="og:image" content="https://risu-color.min-portfolio.workers.dev/ogp.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@carrot__pyon_" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Yusei+Magic&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="frame">
+      <header>
+        <h1>もぐもぐりすの色を選ぶ</h1>
+      </header>
+
+      <div class="layout">
+        <section class="stage">
+          <canvas id="risu" width="601" height="601" aria-label="もぐもぐりすの絵"></canvas>
+          <div class="swatches">
+            <div class="swatch">
+              <span class="chip" style="background: #eed79d"></span>
+              <span>体 <code>#eed79d</code></span>
+            </div>
+            <div class="swatch">
+              <span class="chip" id="stripe-chip"></span>
+              <span>縞 <code id="stripe-hex"></code></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="controls">
+          <div class="tabs views" role="tablist" aria-label="選び方">
+            <button type="button" role="tab" data-view="pad" aria-controls="view-pad">体の色から動かす</button>
+            <button type="button" role="tab" data-view="fine" aria-controls="view-fine">数字で細かく動かす</button>
+          </div>
+
+          <div class="panel" id="view-pad" role="tabpanel">
+          <div class="pad-wrap">
+            <span class="axis-y top">体と同じ明るさ</span>
+            <div class="pad" id="pad" tabindex="0" role="slider"
+              aria-label="明るさと色相のずれ。上下で明るさ、左右で色相">
+              <canvas id="pad-canvas" width="400" height="280"></canvas>
+              <div id="pad-marks"></div>
+            </div>
+            <span class="axis-y bottom">暗い</span>
+            <div class="axis-x">
+              <span>← 赤みに</span><span>体の色相</span><span>黄み・緑みに →</span>
+            </div>
+          </div>
+
+          <label class="slider chroma">
+            <span class="name">鮮やかさ</span>
+            <input id="chroma" type="range" min="0" max="0.2" step="0.005" />
+            <output id="chroma-out"></output>
+          </label>
+          <p class="hint">斜線のところは画面に出せない色です（鮮やかさを下げて表示しています）。</p>
+          </div>
+
+          <div class="panel" id="view-fine" role="tabpanel" hidden>
+            <div class="tabs" role="tablist" aria-label="スライダーの種類">
+              <button type="button" role="tab" data-mode="oklch">OKLCH</button>
+              <button type="button" role="tab" data-mode="rgb">RGB</button>
+            </div>
+            <div id="sliders" class="sliders"></div>
+          </div>
+
+          <h2>記事の4色</h2>
+          <div id="presets" class="presets"></div>
+
+          <div class="compare">
+            <h2>RGB のまま暗くすると</h2>
+            <div class="compare-row">
+              <span class="chip" id="rgb-chip"></span>
+              <p id="rgb-text"></p>
+            </div>
+            <button type="button" id="rgb-apply" class="ghost">この色を縞にしてみる</button>
+          </div>
+
+          <div class="diff">
+            <h2>体の色から縞の色へ</h2>
+            <dl>
+              <dt>RGB</dt>
+              <dd id="diff-rgb"></dd>
+              <dt>OKLCH</dt>
+              <dd id="diff-oklch"></dd>
+            </dl>
+            <p class="css"><code id="css-oklch"></code></p>
+          </div>
+        </section>
+      </div>
+
+      <footer>by min (<a href="https://x.com/carrot__pyon_">@carrot__pyon_</a>)</footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
